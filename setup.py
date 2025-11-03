@@ -8,5 +8,6 @@ for e in modules:
     e.include_dirs.append(numpy.get_include())
 
 setup(
+    name="rebook",
     ext_modules=modules
 )
