@@ -392,8 +392,8 @@ class Preproject(Loss):
 
     def project(self, args):
         theta, _, _, T, l_m, g = unpack_args(args, self.n_pages)
-        # print '    theta:', theta
-        # print '    a_m:', g.coef
+        # print('    theta:', theta)
+        # print('    a_m:', g.coef)
 
         if self.last_x is None or self.last_x.shape != args.shape or np.any(args != self.last_x):
             R = R_theta(theta)

@@ -171,7 +171,7 @@ def collate_lines(AH, word_boxes):
     lines = []
     for word_box in word_boxes:
         _, x1, y1, w1, h1 = word_box
-        # print "word:", x1, y1, w1, h1
+        # print("word:", x1, y1, w1, h1)
         candidates = []
         for l in lines:
             _, x0, y0, w0, h0 = l[-1]
@@ -185,7 +185,7 @@ def collate_lines(AH, word_boxes):
             candidates.sort(key=lambda d_l: d_l[0])
             _, line = candidates[0]
             line.append(word_box)
-            # print "  selected:", x, y, w, h
+            # print("  selected:", x, y, w, h)
         else:
             lines.append([word_box])
 
@@ -196,7 +196,7 @@ def collate_lines_2(AH, word_boxes):
     lines = []
     for word_box in word_boxes:
         _, x1, y1, w1, h1 = word_box
-        # print "word:", x1, y1, w1, h1
+        # print("word:", x1, y1, w1, h1)
         best_candidate = None
         best_score = 100000
         for l in lines:
@@ -213,7 +213,7 @@ def collate_lines_2(AH, word_boxes):
 
         if best_candidate:
             best_candidate.append(word_box)
-            # print "  selected:", x, y, w, h
+            # print("  selected:", x, y, w, h)
         else:
             lines.append([word_box])
 

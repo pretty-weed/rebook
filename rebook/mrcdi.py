@@ -247,7 +247,7 @@ def valid_curvature(line):
     x_points = np.linspace(x_range[0], x_range[1], 50)
 
     curvature = abs(polypp(x_points)) / (1 + polyp(x_points) ** 2)  # ** 3/2
-    # print 'curvature:', curvature.max()
+    # print('curvature:', curvature.max())
 
     global curvature_debug
     for p in zip(x_points, poly(x_points)):
@@ -304,7 +304,7 @@ def draw_contours(im, contours, hierarchy, y_offset_interp, idx, color,
                   depth=0, passed_offset=None):
     while idx >= 0:
         x, y, w, h = cv2.boundingRect(contours[idx])
-        # print '+' * depth, idx, 'color:', color, '@', x, y, 'offset:', offset, 'area:', w * h
+        # print('+' * depth, idx, 'color:', color, '@', x, y, 'offset:', offset, 'area:', w * h)
         if passed_offset is None:
             offset = (0, -int(round(y_offset_interp(x + w / 2.0, y + h))))
             # offset = (0, -int(round(y_offset_interp[y + h - 1, x + w / 2 - 1])))
@@ -412,10 +412,10 @@ def dewarp(orig):
     print('dewarping...')
     dewarped = correct_geometry(orig, mesh)
 
-    # print 'binarizing...'
+    # print('binarizing...')
     # dewarped_bw = binarize.binarize(dewarped, algorithm=lambda im: binarize.yan(im, alpha=0.3))
 
-    # print 'fine dewarping...'
+    # print('fine dewarping...')
     # fine = dewarp_fine(dewarped_bw)
 
     return dewarped

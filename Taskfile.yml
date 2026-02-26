@@ -1,0 +1,19 @@
+version: "3"
+
+vars:
+  CFLAGS: 
+    sh: 'echo $(numpy-config --cflags) ${CFLAGS}'
+  WHEEL_DIR: "wheels"
+
+tasks:
+  clean:
+    run: once
+    cmds:
+      - rm -rf .task dewarp/ binarize/ {{ .WHEEL_DIR }}
+
+
+  build:
+    env:
+      CFLAGS: '{{ .CFLAGS }}'
+    cmds:
+      - pip wheel --no-deps . -w {{ .WHEEL_DIR }}

@@ -1,0 +1,36 @@
+[project]
+name = "rebook"
+dynamic = ["version"]
+
+dependencies = [
+    "numpy~=2.4",
+    "Cython~=3.2",
+    "fpdf~=1.7",
+    "joblib~=1.5",
+    "matplotlib~=3.10",
+    "opencv-python~=4.13",
+    "scipy~=1.17",
+    "scikit-image~=0.26",
+    "scikit-learn~=1.8"
+]
+
+
+[tool.setuptools]
+ext-modules = [
+  {name = "collate", sources = ["collate.pyx"]},
+  {name = "feature_sign", sources = ["feature_sign.pyx"]},
+  {name = "inpaint", sources = ["inpaint.pyx"]},
+  {name = "newton", sources = ["newton.pyx"]}
+]
+
+[tool.setuptools.packages.find]
+include = ["rebook*"]
+namespaces = false
+
+[tool.setuptools_scm]
+
+[build-system]
+requires = ["setuptools", "setuptools-scm", "Cython", "numpy"]
+build-backend = "setuptools.build_meta"
+
+

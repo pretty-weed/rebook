@@ -216,7 +216,7 @@ def feature_sign_search_vec(Y_T, X_T, A_T, gamma):
                 # objective_mark = np.zeros(objectives[:, 0].shape)
                 # objective_mark[lowest_objective[0]] = -1
                 # objective_mark[~test_mask[:, 0]] = np.nan
-                # print np.concatenate([
+                # print(np.concatenate([)
                 #     np.concatenate([[np.nan] * 5, compressed_ts[:, 0], [1]])[:, newaxis],
                 #     np.full((debug_array.shape[0], 1), np.nan),
                 #     debug_array,
@@ -224,7 +224,7 @@ def feature_sign_search_vec(Y_T, X_T, A_T, gamma):
                 #     np.concatenate([[np.nan] * 5, objectives[:, 0]])[:, newaxis],
                 #     np.concatenate([[np.nan] * 5, objective_mark])[:, newaxis],
                 # ], axis=1)
-                # print best_X[coord_mask, 0]
+                # print(best_X[coord_mask, 0])
 
                 X_new[:, has_sign_changes] = best_X
 
@@ -237,7 +237,7 @@ def feature_sign_search_vec(Y_T, X_T, A_T, gamma):
             theta[:, working_rows] = np.sign(X_new)
 
             # objective = np.square(Y - dot(A, X)).sum() + gamma * np.abs(X).sum()
-            # print 'CURRENT OBJECTIVE:', objective
+            # print('CURRENT OBJECTIVE:', objective)
 
             L2_partials_working = 2 * (dot(ATA, X_new) - A_T_Y[:, working_rows])
             f_partials = L2_partials_working + gamma * theta[:, working_rows]

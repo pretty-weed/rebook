@@ -12,3 +12,7 @@
 /.idea/
 /dewarp/
 /binarize/
+*.egg-info
+.vscode/**
+.task/**
+wheels/*.whl

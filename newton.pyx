@@ -18,7 +18,7 @@ cdef double poly_eval_verbose(np.ndarray[np.float64_t, ndim=1] coef, double x):
     cdef int k, m = coef.shape[0] - 1
     for k in range(m, -1, -1):
         y = fma(y, x, coef[k])  # y * x + a_k
-        print k, y, x, coef[k]
+        print(k, y, x, coef[k])
 
     return y
 
@@ -68,7 +68,7 @@ cdef double find_t(np.ndarray[np.float64_t, ndim=1] h_coef,
             u = w * (Rp_x * t - ROf_x - T)
             y = poly_eval(h_coef, u) / w - fma(Rp_z, t, -ROf_z)
             if fabs(y) < 1e-6:
-                # print j
+                # print(j)
                 break
             yp = fma(poly_eval(hp_coef, u), Rp_x, -Rp_z)
             t -= y / yp
@@ -80,10 +80,10 @@ cdef double find_t(np.ndarray[np.float64_t, ndim=1] h_coef,
         if y_minus * y_plus > 0 and fabs(y) < 1e-6:  # same sign, not obv an intermediate root
             done = True
         else:
-            pass  # print 'warning: need to check all roots!'
+            pass  # print('warning: need to check all roots!')
 
     if not done:
-        # print 'checking all roots...'
+        # print('checking all roots...')
         s_coef = h_coef / w
         s_coef[1] -= Rp_z / Rp_x / w
         s_coef[0] += ROf_z - Rp_z / Rp_x * (ROf_x + T)
@@ -102,7 +102,7 @@ cdef double find_t(np.ndarray[np.float64_t, ndim=1] h_coef,
         #     u = w * (Rp_x * t - ROf_x - T)
         #     y = poly_eval(h_coef, u) / w - fma(Rp_z, t, -ROf_z)
         #     if fabs(y) < 1e-4:
-        #         # print j
+        #         # print(j)
         #         break
         #     yp = fma(poly_eval(hp_coef, u), Rp_x, -Rp_z)
         #     t -= y / yp
@@ -110,7 +110,7 @@ cdef double find_t(np.ndarray[np.float64_t, ndim=1] h_coef,
     t_out = t
 
     if not isfinite(t_out):
-        # print 'escape hatch'
+        # print('escape hatch')
         best_t = -INFINITY
         for t0 in np.linspace(0, -2.0, 10):
             t = t0
@@ -217,7 +217,7 @@ def t_i_k(np.ndarray[np.float64_t, ndim=2] R,
                 else:
                     t = tl if xl < T else tr
                 # if fabs(y) > 1e-4:
-                #     print '{:1.3f} {:4.0f}; {:1.3f} {:4.0f}'.format(tl, xl, tr, xr)
+                #     print('{:1.3f} {:4.0f}; {:1.3f} {:4.0f}'.format(tl, xl, tr, xr))
             else:
                 t = min(tl, tr)
 
@@ -230,14 +230,14 @@ def t_i_k(np.ndarray[np.float64_t, ndim=2] R,
             y = min(y, yr)
 
         if fabs(y) > 1e-4:
-            # print 'big y 2!', y
+            # print('big y 2!', y)
             big_ys += 1
             big_ys_sum += y
 
         t0s[i] = ts[i]
 
-    # print 'final ts:', ts
+    # print('final ts:', ts)
     if big_ys > 0:
-        print 'big ys:', big_ys, 'avg:', big_ys_sum / big_ys
+        print('big ys:', big_ys, 'avg:', big_ys_sum / big_ys)
 
     return ts, ts * rays - ROf[:, np.newaxis]
